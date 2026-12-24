@@ -69,7 +69,8 @@ const small = () => innerWidth <= 820;
 const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 }));
 const lens = new BokehPass(scene, camera, { focus: 18, aperture: 0.0009, maxblur: 0.006 }), bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.32, 0.6, 0.88);
 composer.addPass(new RenderPass(scene, camera)); composer.addPass(lens); composer.addPass(bloom); composer.addPass(new OutputPass());
-function size() { const r = Math.min(devicePixelRatio, small() ? 1.5 : 2); renderer.setPixelRatio(r); composer.setPixelRatio(r); renderer.setSize(innerWidth, innerHeight, false); composer.setSize(innerWidth, innerHeight); }
+let detail = 1;
+function size() { const r = Math.min(devicePixelRatio, small() ? 1.5 : 2) * detail; renderer.setPixelRatio(r); composer.setPixelRatio(r); renderer.setSize(innerWidth, innerHeight, false); composer.setSize(innerWidth, innerHeight); }
 addEventListener('resize', size); size();
 
 const box = $('#tags'), v = new THREE.Vector3(), pointer = { x: 0, y: 0 };
@@ -114,7 +115,7 @@ function travel(s, u) {
   draw(p, next ? i + 1 : i, u(next ? i + 1 : i), 0, [i, i + 1]);
   write(CHAPTERS[next ? i + 1 : i].html(), side(next ? i + 1 : i), next ? ease(t, 0.86, 1) : 1 - ease(t, 0, 0.12));
 }
-function chapterInJourney(i, u) { document.body.className = side(i); draw(pose(i, u), i, u, 1, i < CHAPTERS.length - 1 ? [i, i + 1] : [i]); write(CHAPTERS[i].html(), side(i)); }
+function chapterInJourney(i, u) { document.body.className = side(i); draw(pose(i, u), i, u, 1, [i]); write(CHAPTERS[i].html(), side(i)); }
 sets.forEach(s => { s.group.updateWorldMatrix(true, true); s.update(0.5); s.top = new THREE.Box3().setFromObject(s.group).max.y + 1.2; if (!isFinite(s.top) || s.top > 14) s.top = 9; });
 
 window.shot = {
@@ -126,9 +127,12 @@ window.shot = {
 if (!capture) {
   $('#scroll').style.height = CHAPTERS.length * 190 + 'vh';
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let at = 0;
+  let at = 0, before = 0, slow = 0;
   addEventListener('pointermove', e => { if (!still) { pointer.tx = e.clientX / innerWidth - 0.5; pointer.ty = 0.5 - e.clientY / innerHeight; } });
   const tick = now => {
+    // Give up some sharpness, then the depth of field, if frames keep taking longer than 30 ms.
+    slow = Math.max(0, slow + (now - before > 30 ? 1 : -1)); before = now;
+    if (slow > 24 && (detail > 0.6 || lens.enabled)) { slow = 0; if (detail > 0.6) { detail -= 0.2; size(); } else lens.enabled = false; }
     const target = scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight) * (CHAPTERS.length - 1 + HOLD);
     at += (still ? 1 : 0.08) * (target - at); if (still) at = Math.floor(target + 0.15);
     pointer.x += ((pointer.tx || 0) - pointer.x) * 0.05; pointer.y += ((pointer.ty || 0) - pointer.y) * 0.05;
