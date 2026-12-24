@@ -58,7 +58,7 @@ class Step:
 
     @property
     def where(self):
-        notebook = "ipykernel" in self.file or self.file.startswith("<ipython")
+        notebook = "ipykernel" in self.file or "ipython-input" in self.file     # Jupyter, Colab
         return f"{'notebook cell' if notebook else os.path.basename(self.file)}:{self.line}"
 
 
