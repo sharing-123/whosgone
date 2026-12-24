@@ -18,7 +18,9 @@
   <img src="assets/stats-dark.svg" width="100%" alt="34% of the oldest lost where 5% of others were. 4.9% false alarms in the worst setting. 1 of 40 harmless data sets rang a bell.">
 </picture>
 
-<img src="assets/journey.webp" width="100%" alt="One camera move through all seven scenes">
+<a href="https://sharing-123.github.io/whosgone/"><img src="assets/journey.webp" width="100%" alt="One camera move through all seven scenes"></a>
+
+The clip above is a recording. The [live version](https://sharing-123.github.io/whosgone/) follows your scroll.
 
 A `dropna()` that removes 9% of the rows sounds harmless. In the synthetic cohort above it removes 34% of the people aged 75 or over and 5% of everyone else, because the oldest could not come in for a walking test. The share of people who had a fall drops from 19.3% to 18.3% and no warning is printed. whosgone watches the DataFrame, compares the rows that stayed with the rows that went, and speaks up when one group was hit much harder than the rest.
 
