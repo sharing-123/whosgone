@@ -1,7 +1,8 @@
 name: Release
 
-# Push a tag such as v0.1.0 to test and build that version, create its GitHub
-# release and, once the pypi environment is approved, publish it to PyPI.
+# Push a tag such as v0.1.0 to test and build that version and create its GitHub
+# release. 0.1.0 was uploaded to PyPI by hand. To publish later versions from here,
+# set up trusted publishing on PyPI and set the variable PUBLISH_TO_PYPI to true.
 on:
   push:
     tags: ["v*"]
@@ -48,6 +49,7 @@ jobs:
           gh release create "$GITHUB_REF_NAME" dist/* --title "whosgone ${GITHUB_REF_NAME#v}" --notes-file notes.md --verify-tag
 
   publish:
+    if: vars.PUBLISH_TO_PYPI == 'true'
     needs: ci
     runs-on: ubuntu-latest
     environment: pypi
