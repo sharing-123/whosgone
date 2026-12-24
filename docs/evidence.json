@@ -1,0 +1,1100 @@
+{
+ "demo": {
+  "rows": 6000,
+  "steps": [
+   {
+    "operation": "getitem",
+    "source": "people[people[\"enrolled\"]]",
+    "in": 6000,
+    "lost": 427,
+    "out": 5573,
+    "groups": [
+     {
+      "column": "age",
+      "label": "under 50",
+      "n": 1906,
+      "lost": 131,
+      "rate": 0.0687,
+      "rest": 0.0723,
+      "low": -0.0218,
+      "high": 0.0165,
+      "flagged": false
+     },
+     {
+      "column": "age",
+      "label": "50 to under 75",
+      "n": 3398,
+      "lost": 234,
+      "rate": 0.0689,
+      "rest": 0.0742,
+      "low": -0.0238,
+      "high": 0.0126,
+      "flagged": false
+     },
+     {
+      "column": "age",
+      "label": "75 and over",
+      "n": 696,
+      "lost": 62,
+      "rate": 0.0891,
+      "rest": 0.0688,
+      "low": -0.0066,
+      "high": 0.0548,
+      "flagged": false
+     },
+     {
+      "column": "sex",
+      "label": "female",
+      "n": 3034,
+      "lost": 208,
+      "rate": 0.0686,
+      "rest": 0.0738,
+      "low": -0.0233,
+      "high": 0.0126,
+      "flagged": false
+     },
+     {
+      "column": "sex",
+      "label": "male",
+      "n": 2966,
+      "lost": 219,
+      "rate": 0.0738,
+      "rest": 0.0686,
+      "low": -0.0126,
+      "high": 0.0233,
+      "flagged": false
+     },
+     {
+      "column": "site",
+      "label": "harbour",
+      "n": 1177,
+      "lost": 81,
+      "rate": 0.0688,
+      "rest": 0.0717,
+      "low": -0.0233,
+      "high": 0.0215,
+      "flagged": false
+     },
+     {
+      "column": "site",
+      "label": "north",
+      "n": 2975,
+      "lost": 226,
+      "rate": 0.076,
+      "rest": 0.0664,
+      "low": -0.0084,
+      "high": 0.0275,
+      "flagged": false
+     },
+     {
+      "column": "site",
+      "label": "south",
+      "n": 1848,
+      "lost": 120,
+      "rate": 0.0649,
+      "rest": 0.0739,
+      "low": -0.0271,
+      "high": 0.011,
+      "flagged": false
+     }
+    ]
+   },
+   {
+    "operation": "dropna",
+    "source": "df.dropna()",
+    "in": 5573,
+    "lost": 480,
+    "out": 5093,
+    "groups": [
+     {
+      "column": "age",
+      "label": "under 50",
+      "n": 1775,
+      "lost": 93,
+      "rate": 0.0524,
+      "rest": 0.1019,
+      "low": -0.0682,
+      "high": -0.0291,
+      "flagged": false
+     },
+     {
+      "column": "age",
+      "label": "50 to under 75",
+      "n": 3164,
+      "lost": 169,
+      "rate": 0.0534,
+      "rest": 0.1291,
+      "low": -0.0975,
+      "high": -0.0548,
+      "flagged": false
+     },
+     {
+      "column": "age",
+      "label": "75 and over",
+      "n": 634,
+      "lost": 218,
+      "rate": 0.3438,
+      "rest": 0.053,
+      "low": 0.2412,
+      "high": 0.3437,
+      "flagged": true
+     },
+     {
+      "column": "sex",
+      "label": "female",
+      "n": 2826,
+      "lost": 237,
+      "rate": 0.0839,
+      "rest": 0.0885,
+      "low": -0.025,
+      "high": 0.0157,
+      "flagged": false
+     },
+     {
+      "column": "sex",
+      "label": "male",
+      "n": 2747,
+      "lost": 243,
+      "rate": 0.0885,
+      "rest": 0.0839,
+      "low": -0.0157,
+      "high": 0.025,
+      "flagged": false
+     },
+     {
+      "column": "site",
+      "label": "harbour",
+      "n": 1096,
+      "lost": 88,
+      "rate": 0.0803,
+      "rest": 0.0876,
+      "low": -0.0301,
+      "high": 0.0199,
+      "flagged": false
+     },
+     {
+      "column": "site",
+      "label": "north",
+      "n": 2749,
+      "lost": 247,
+      "rate": 0.0899,
+      "rest": 0.0825,
+      "low": -0.0129,
+      "high": 0.0277,
+      "flagged": false
+     },
+     {
+      "column": "site",
+      "label": "south",
+      "n": 1728,
+      "lost": 145,
+      "rate": 0.0839,
+      "rest": 0.0871,
+      "low": -0.024,
+      "high": 0.0196,
+      "flagged": false
+     }
+    ]
+   }
+  ],
+  "report": "whosgone: 1 of 2 steps changed who is in the data\n\n  evidence.py:46  df.dropna()\n    480 of 5,573 rows lost (9%)\n    age 75 and over lost 34%, everyone else 5%, +29 points (95% interval +24 to +34, adjusted for 7 comparisons)\n    Fix: 'walk_test' is empty in 480 of the rows that went. Leaving 'walk_test' out of the check loses 0 rows instead of 480 and no group stands out (tested). Drop the column from the check, impute it, or report the loss.",
+  "fell_before": 0.1925,
+  "fell_after": 0.1834,
+  "walk_mean_kept": 486.5
+ },
+ "novelty": {
+  "tool": "mlinspect",
+  "runs": 40,
+  "SimilarRemovalProbabilitiesFor": 23,
+  "NoBiasIntroducedFor": 0
+ },
+ "nhanes": {
+  "rows": 5569,
+  "steps": [
+   {
+    "operation": "merge",
+    "source": "adults.merge(pressure, on=\"id\")",
+    "in": 5569,
+    "lost": 304,
+    "out": 5265,
+    "groups": [
+     {
+      "column": "age",
+      "label": "under 40",
+      "n": 1687,
+      "lost": 98,
+      "rate": 0.0581,
+      "rest": 0.0531,
+      "low": -0.0138,
+      "high": 0.0267,
+      "flagged": false
+     },
+     {
+      "column": "age",
+      "label": "40 to under 60",
+      "n": 1732,
+      "lost": 74,
+      "rate": 0.0427,
+      "rest": 0.0599,
+      "low": -0.0347,
+      "high": 0.0027,
+      "flagged": false
+     },
+     {
+      "column": "age",
+      "label": "60 to under 80",
+      "n": 1723,
+      "lost": 87,
+      "rate": 0.0505,
+      "rest": 0.0564,
+      "low": -0.0241,
+      "high": 0.0148,
+      "flagged": false
+     },
+     {
+      "column": "age",
+      "label": "80 and over",
+      "n": 427,
+      "lost": 45,
+      "rate": 0.1054,
+      "rest": 0.0504,
+      "low": 0.0172,
+      "high": 0.1081,
+      "flagged": false
+     },
+     {
+      "column": "sex",
+      "label": "female",
+      "n": 2867,
+      "lost": 143,
+      "rate": 0.0499,
+      "rest": 0.0596,
+      "low": -0.0282,
+      "high": 0.0085,
+      "flagged": false
+     },
+     {
+      "column": "sex",
+      "label": "male",
+      "n": 2702,
+      "lost": 161,
+      "rate": 0.0596,
+      "rest": 0.0499,
+      "low": -0.0085,
+      "high": 0.0282,
+      "flagged": false
+     },
+     {
+      "column": "ethnicity",
+      "label": "Asian",
+      "n": 811,
+      "lost": 52,
+      "rate": 0.0641,
+      "rest": 0.053,
+      "low": -0.0125,
+      "high": 0.043,
+      "flagged": false
+     },
+     {
+      "column": "ethnicity",
+      "label": "Black",
+      "n": 1298,
+      "lost": 58,
+      "rate": 0.0447,
+      "rest": 0.0576,
+      "low": -0.0312,
+      "high": 0.0096,
+      "flagged": false
+     },
+     {
+      "column": "ethnicity",
+      "label": "Mexican American",
+      "n": 735,
+      "lost": 37,
+      "rate": 0.0503,
+      "rest": 0.0552,
+      "low": -0.0267,
+      "high": 0.0262,
+      "flagged": false
+     },
+     {
+      "column": "ethnicity",
+      "label": "other Hispanic",
+      "n": 517,
+      "lost": 21,
+      "rate": 0.0406,
+      "rest": 0.056,
+      "low": -0.0371,
+      "high": 0.0202,
+      "flagged": false
+     },
+     {
+      "column": "ethnicity",
+      "label": "other or mixed",
+      "n": 273,
+      "lost": 8,
+      "rate": 0.0293,
+      "rest": 0.0559,
+      "low": -0.0477,
+      "high": 0.0223,
+      "flagged": false
+     },
+     {
+      "column": "ethnicity",
+      "label": "white",
+      "n": 1935,
+      "lost": 128,
+      "rate": 0.0661,
+      "rest": 0.0484,
+      "low": -0.0012,
+      "high": 0.0388,
+      "flagged": false
+     },
+     {
+      "column": "school",
+      "label": "9th to 11th grade",
+      "n": 638,
+      "lost": 40,
+      "rate": 0.0627,
+      "rest": 0.0535,
+      "low": -0.0161,
+      "high": 0.0452,
+      "flagged": false
+     },
+     {
+      "column": "school",
+      "label": "below 9th grade",
+      "n": 479,
+      "lost": 25,
+      "rate": 0.0522,
+      "rest": 0.0548,
+      "low": -0.0277,
+      "high": 0.0375,
+      "flagged": false
+     },
+     {
+      "column": "school",
+      "label": "college degree",
+      "n": 1336,
+      "lost": 75,
+      "rate": 0.0561,
+      "rest": 0.0541,
+      "low": -0.0175,
+      "high": 0.0258,
+      "flagged": false
+     },
+     {
+      "column": "school",
+      "label": "high school",
+      "n": 1325,
+      "lost": 74,
+      "rate": 0.0558,
+      "rest": 0.0542,
+      "low": -0.0179,
+      "high": 0.0255,
+      "flagged": false
+     },
+     {
+      "column": "school",
+      "label": "some college",
+      "n": 1778,
+      "lost": 89,
+      "rate": 0.0501,
+      "rest": 0.0567,
+      "low": -0.0247,
+      "high": 0.0138,
+      "flagged": false
+     },
+     {
+      "column": "school",
+      "label": "(missing)",
+      "n": 13,
+      "lost": 1,
+      "rate": 0.0769,
+      "rest": 0.0545,
+      "low": -0.048,
+      "high": 0.4348,
+      "flagged": false
+     }
+    ]
+   },
+   {
+    "operation": "dropna",
+    "source": "df.dropna()",
+    "in": 5265,
+    "lost": 1252,
+    "out": 4013,
+    "groups": [
+     {
+      "column": "age",
+      "label": "under 40",
+      "n": 1589,
+      "lost": 342,
+      "rate": 0.2152,
+      "rest": 0.2476,
+      "low": -0.0684,
+      "high": 0.0056,
+      "flagged": false
+     },
+     {
+      "column": "age",
+      "label": "40 to under 60",
+      "n": 1658,
+      "lost": 393,
+      "rate": 0.237,
+      "rest": 0.2381,
+      "low": -0.0376,
+      "high": 0.0369,
+      "flagged": false
+     },
+     {
+      "column": "age",
+      "label": "60 to under 80",
+      "n": 1636,
+      "lost": 399,
+      "rate": 0.2439,
+      "rest": 0.2351,
+      "low": -0.028,
+      "high": 0.0472,
+      "flagged": false
+     },
+     {
+      "column": "age",
+      "label": "80 and over",
+      "n": 382,
+      "lost": 118,
+      "rate": 0.3089,
+      "rest": 0.2322,
+      "low": 0.0092,
+      "high": 0.1522,
+      "flagged": false
+     },
+     {
+      "column": "sex",
+      "label": "female",
+      "n": 2724,
+      "lost": 677,
+      "rate": 0.2485,
+      "rest": 0.2263,
+      "low": -0.0125,
+      "high": 0.0568,
+      "flagged": false
+     },
+     {
+      "column": "sex",
+      "label": "male",
+      "n": 2541,
+      "lost": 575,
+      "rate": 0.2263,
+      "rest": 0.2485,
+      "low": -0.0568,
+      "high": 0.0125,
+      "flagged": false
+     },
+     {
+      "column": "ethnicity",
+      "label": "Asian",
+      "n": 759,
+      "lost": 183,
+      "rate": 0.2411,
+      "rest": 0.2372,
+      "low": -0.043,
+      "high": 0.0558,
+      "flagged": false
+     },
+     {
+      "column": "ethnicity",
+      "label": "Black",
+      "n": 1240,
+      "lost": 344,
+      "rate": 0.2774,
+      "rest": 0.2256,
+      "low": 0.0107,
+      "high": 0.0952,
+      "flagged": false
+     },
+     {
+      "column": "ethnicity",
+      "label": "Mexican American",
+      "n": 698,
+      "lost": 188,
+      "rate": 0.2693,
+      "rest": 0.233,
+      "low": -0.0139,
+      "high": 0.0916,
+      "flagged": false
+     },
+     {
+      "column": "ethnicity",
+      "label": "other Hispanic",
+      "n": 496,
+      "lost": 156,
+      "rate": 0.3145,
+      "rest": 0.2298,
+      "low": 0.0239,
+      "high": 0.1514,
+      "flagged": false
+     },
+     {
+      "column": "ethnicity",
+      "label": "other or mixed",
+      "n": 265,
+      "lost": 55,
+      "rate": 0.2075,
+      "rest": 0.2394,
+      "low": -0.0981,
+      "high": 0.0523,
+      "flagged": false
+     },
+     {
+      "column": "ethnicity",
+      "label": "white",
+      "n": 1807,
+      "lost": 326,
+      "rate": 0.1804,
+      "rest": 0.2678,
+      "low": -0.1214,
+      "high": -0.0518,
+      "flagged": false
+     },
+     {
+      "column": "school",
+      "label": "9th to 11th grade",
+      "n": 598,
+      "lost": 153,
+      "rate": 0.2559,
+      "rest": 0.2335,
+      "low": -0.0301,
+      "high": 0.0811,
+      "flagged": false
+     },
+     {
+      "column": "school",
+      "label": "below 9th grade",
+      "n": 454,
+      "lost": 167,
+      "rate": 0.3678,
+      "rest": 0.2236,
+      "low": 0.0779,
+      "high": 0.2152,
+      "flagged": true
+     },
+     {
+      "column": "school",
+      "label": "college degree",
+      "n": 1261,
+      "lost": 285,
+      "rate": 0.226,
+      "rest": 0.2392,
+      "low": -0.0519,
+      "high": 0.0282,
+      "flagged": false
+     },
+     {
+      "column": "school",
+      "label": "high school",
+      "n": 1251,
+      "lost": 290,
+      "rate": 0.2318,
+      "rest": 0.2374,
+      "low": -0.0447,
+      "high": 0.0362,
+      "flagged": false
+     },
+     {
+      "column": "school",
+      "label": "some college",
+      "n": 1689,
+      "lost": 345,
+      "rate": 0.2043,
+      "rest": 0.2511,
+      "low": -0.0821,
+      "high": -0.0099,
+      "flagged": false
+     }
+    ]
+   }
+  ],
+  "report": "whosgone: 1 of 2 steps changed who is in the data\n\n  evidence.py:80  df.dropna()\n    1,252 of 5,265 rows lost (24%)\n    school below 9th grade lost 37%, everyone else 22%, +14 points (95% interval +8 to +22, adjusted for 16 comparisons)\n    Fix: 'income_ratio' is empty in 697 of the rows that went. Leaving 'income_ratio' out of the check loses 671 rows instead of 1,252 and no group stands out (tested). Drop the column from the check, impute it, or report the loss.\n\n  From start to finish, though no single step shows it\n    age 80 and over lost 38%, everyone else 27%, +11 points (95% interval +4 to +18)",
+  "culprit": {
+   "column": "income_ratio",
+   "missing": 697,
+   "lost": 1252,
+   "lost_without": 671,
+   "flagged_without": 0
+  }
+ },
+ "simulation": {
+  "reps": 2000,
+  "shares": [
+   0.4,
+   0.3,
+   0.2,
+   0.06,
+   0.04
+  ],
+  "mcar": [
+   {
+    "n": 300,
+    "loss": 0.05,
+    "alarms": 66,
+    "rate": 0.033,
+    "interval": [
+     0.026,
+     0.0418
+    ]
+   },
+   {
+    "n": 300,
+    "loss": 0.2,
+    "alarms": 98,
+    "rate": 0.049,
+    "interval": [
+     0.0404,
+     0.0594
+    ]
+   },
+   {
+    "n": 300,
+    "loss": 0.5,
+    "alarms": 89,
+    "rate": 0.0445,
+    "interval": [
+     0.0363,
+     0.0544
+    ]
+   },
+   {
+    "n": 1000,
+    "loss": 0.05,
+    "alarms": 21,
+    "rate": 0.0105,
+    "interval": [
+     0.0069,
+     0.016
+    ]
+   },
+   {
+    "n": 1000,
+    "loss": 0.2,
+    "alarms": 27,
+    "rate": 0.0135,
+    "interval": [
+     0.0093,
+     0.0196
+    ]
+   },
+   {
+    "n": 1000,
+    "loss": 0.5,
+    "alarms": 51,
+    "rate": 0.0255,
+    "interval": [
+     0.0194,
+     0.0334
+    ]
+   },
+   {
+    "n": 5000,
+    "loss": 0.05,
+    "alarms": 0,
+    "rate": 0.0,
+    "interval": [
+     0.0,
+     0.0019
+    ]
+   },
+   {
+    "n": 5000,
+    "loss": 0.2,
+    "alarms": 1,
+    "rate": 0.0005,
+    "interval": [
+     0.0001,
+     0.0028
+    ]
+   },
+   {
+    "n": 5000,
+    "loss": 0.5,
+    "alarms": 16,
+    "rate": 0.008,
+    "interval": [
+     0.0049,
+     0.013
+    ]
+   }
+  ],
+  "mar": [
+   {
+    "n": 300,
+    "extra": 0.05,
+    "group": "20% group",
+    "caught": 0.096,
+    "interval": [
+     0.0793,
+     0.1158
+    ]
+   },
+   {
+    "n": 300,
+    "extra": 0.05,
+    "group": "4% group",
+    "caught": 0.043,
+    "interval": [
+     0.0321,
+     0.0574
+    ]
+   },
+   {
+    "n": 300,
+    "extra": 0.1,
+    "group": "20% group",
+    "caught": 0.332,
+    "interval": [
+     0.3035,
+     0.3618
+    ]
+   },
+   {
+    "n": 300,
+    "extra": 0.1,
+    "group": "4% group",
+    "caught": 0.124,
+    "interval": [
+     0.105,
+     0.1459
+    ]
+   },
+   {
+    "n": 300,
+    "extra": 0.15,
+    "group": "20% group",
+    "caught": 0.651,
+    "interval": [
+     0.6209,
+     0.6799
+    ]
+   },
+   {
+    "n": 300,
+    "extra": 0.15,
+    "group": "4% group",
+    "caught": 0.248,
+    "interval": [
+     0.2222,
+     0.2757
+    ]
+   },
+   {
+    "n": 300,
+    "extra": 0.2,
+    "group": "20% group",
+    "caught": 0.866,
+    "interval": [
+     0.8435,
+     0.8857
+    ]
+   },
+   {
+    "n": 300,
+    "extra": 0.2,
+    "group": "4% group",
+    "caught": 0.363,
+    "interval": [
+     0.3338,
+     0.3933
+    ]
+   },
+   {
+    "n": 300,
+    "extra": 0.3,
+    "group": "20% group",
+    "caught": 0.991,
+    "interval": [
+     0.983,
+     0.9953
+    ]
+   },
+   {
+    "n": 300,
+    "extra": 0.3,
+    "group": "4% group",
+    "caught": 0.631,
+    "interval": [
+     0.6006,
+     0.6604
+    ]
+   },
+   {
+    "n": 1000,
+    "extra": 0.05,
+    "group": "20% group",
+    "caught": 0.038,
+    "interval": [
+     0.0278,
+     0.0517
+    ]
+   },
+   {
+    "n": 1000,
+    "extra": 0.05,
+    "group": "4% group",
+    "caught": 0.087,
+    "interval": [
+     0.0711,
+     0.1061
+    ]
+   },
+   {
+    "n": 1000,
+    "extra": 0.1,
+    "group": "20% group",
+    "caught": 0.498,
+    "interval": [
+     0.4671,
+     0.5289
+    ]
+   },
+   {
+    "n": 1000,
+    "extra": 0.1,
+    "group": "4% group",
+    "caught": 0.325,
+    "interval": [
+     0.2967,
+     0.3547
+    ]
+   },
+   {
+    "n": 1000,
+    "extra": 0.15,
+    "group": "20% group",
+    "caught": 0.941,
+    "interval": [
+     0.9246,
+     0.954
+    ]
+   },
+   {
+    "n": 1000,
+    "extra": 0.15,
+    "group": "4% group",
+    "caught": 0.62,
+    "interval": [
+     0.5895,
+     0.6496
+    ]
+   },
+   {
+    "n": 1000,
+    "extra": 0.2,
+    "group": "20% group",
+    "caught": 1.0,
+    "interval": [
+     0.9962,
+     1.0
+    ]
+   },
+   {
+    "n": 1000,
+    "extra": 0.2,
+    "group": "4% group",
+    "caught": 0.815,
+    "interval": [
+     0.7897,
+     0.8378
+    ]
+   },
+   {
+    "n": 1000,
+    "extra": 0.3,
+    "group": "20% group",
+    "caught": 1.0,
+    "interval": [
+     0.9962,
+     1.0
+    ]
+   },
+   {
+    "n": 1000,
+    "extra": 0.3,
+    "group": "4% group",
+    "caught": 0.99,
+    "interval": [
+     0.9817,
+     0.9946
+    ]
+   },
+   {
+    "n": 5000,
+    "extra": 0.05,
+    "group": "20% group",
+    "caught": 0.0,
+    "interval": [
+     0.0,
+     0.0038
+    ]
+   },
+   {
+    "n": 5000,
+    "extra": 0.05,
+    "group": "4% group",
+    "caught": 0.032,
+    "interval": [
+     0.0228,
+     0.0448
+    ]
+   },
+   {
+    "n": 5000,
+    "extra": 0.1,
+    "group": "20% group",
+    "caught": 0.485,
+    "interval": [
+     0.4541,
+     0.516
+    ]
+   },
+   {
+    "n": 5000,
+    "extra": 0.1,
+    "group": "4% group",
+    "caught": 0.504,
+    "interval": [
+     0.4731,
+     0.5349
+    ]
+   },
+   {
+    "n": 5000,
+    "extra": 0.15,
+    "group": "20% group",
+    "caught": 0.999,
+    "interval": [
+     0.9944,
+     0.9998
+    ]
+   },
+   {
+    "n": 5000,
+    "extra": 0.15,
+    "group": "4% group",
+    "caught": 0.941,
+    "interval": [
+     0.9246,
+     0.954
+    ]
+   },
+   {
+    "n": 5000,
+    "extra": 0.2,
+    "group": "20% group",
+    "caught": 1.0,
+    "interval": [
+     0.9962,
+     1.0
+    ]
+   },
+   {
+    "n": 5000,
+    "extra": 0.2,
+    "group": "4% group",
+    "caught": 1.0,
+    "interval": [
+     0.9962,
+     1.0
+    ]
+   },
+   {
+    "n": 5000,
+    "extra": 0.3,
+    "group": "20% group",
+    "caught": 1.0,
+    "interval": [
+     0.9962,
+     1.0
+    ]
+   },
+   {
+    "n": 5000,
+    "extra": 0.3,
+    "group": "4% group",
+    "caught": 1.0,
+    "interval": [
+     0.9962,
+     1.0
+    ]
+   }
+  ],
+  "mnar": [
+   {
+    "link": 0,
+    "caught": 0.0,
+    "interval": [
+     0.0,
+     0.0126
+    ],
+    "bias_sd": -0.217
+   },
+   {
+    "link": 0.3,
+    "caught": 0.5733,
+    "interval": [
+     0.5168,
+     0.628
+    ],
+    "bias_sd": -0.217
+   },
+   {
+    "link": 0.6,
+    "caught": 1.0,
+    "interval": [
+     0.9874,
+     1.0
+    ],
+    "bias_sd": -0.216
+   },
+   {
+    "link": 0.9,
+    "caught": 1.0,
+    "interval": [
+     0.9874,
+     1.0
+    ],
+    "bias_sd": -0.217
+   }
+  ],
+  "same_as_mlinspect": {
+   "runs": 40,
+   "whosgone": 1
+  }
+ },
+ "cost": [
+  {
+   "name": "dropna()",
+   "off": 98.4,
+   "on": 291.8
+  },
+  {
+   "name": "boolean mask",
+   "off": 24.9,
+   "on": 205.7
+  },
+  {
+   "name": "query()",
+   "off": 37.9,
+   "on": 208.1
+  },
+  {
+   "name": "inner merge",
+   "off": 57.4,
+   "on": 241.3
+  },
+  {
+   "name": "assign(), loses nothing",
+   "off": 3.5,
+   "on": 3.4
+  }
+ ]
+}

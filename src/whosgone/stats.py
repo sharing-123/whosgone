@@ -71,13 +71,18 @@ class Grouping:
 
     def codes(self, series):
         """The group number of each row."""
-        missing = series.isna().to_numpy()
         if self.edges is not None:
-            codes = np.searchsorted(self.edges, self.values(series), side="right")
-        else:
-            codes = self.categories.get_indexer(series.astype(object))
-            codes = np.where(codes < 0, self.size + 1, codes)
-        return np.where(missing, self.size, codes)
+            values = self.values(series)
+            codes = np.zeros(len(values), np.int64)
+            for edge in self.edges:         # quicker than searchsorted for a handful of edges
+                codes += values >= edge
+            codes[np.isnan(values)] = self.size
+            return codes
+        codes = np.array(self.categories.get_indexer(series.astype(object)), np.int64)
+        unknown = np.flatnonzero(codes < 0)
+        if len(unknown):
+            codes[unknown] = np.where(series.iloc[unknown].isna(), self.size, self.size + 1)
+        return codes
 
 
 def newcombe(x1, n1, x2, n2, z):

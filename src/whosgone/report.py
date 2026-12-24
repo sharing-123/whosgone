@@ -65,6 +65,9 @@ class Output:
             start = self._start_counts[g.name]
             if end is None or (end > start).any() or any(g.name in s.selected_on for s in path):
                 continue
+            if any(g.name in s.checked for s in path):      # its empty rows went by definition
+                start, end = start.copy(), end.copy()
+                start[g.size] = end[g.size] = 0
             tables.append((g, start, start - end))
         return stats.compare(tables, self.threshold)[0]
 

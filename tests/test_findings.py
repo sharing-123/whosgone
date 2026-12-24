@@ -48,6 +48,13 @@ def test_missing_group_itself_is_not_news():
     assert [g.label for g in w._worth_saying(w.flagged[0].flagged)] == ["(missing)"]
 
 
+def test_missing_group_is_not_news_overall_either():
+    df = make(old=.05)
+    df.loc[df.index % 5 == 0, "site"] = None
+    w = run(df, lambda d: d[d.x > -1].dropna())
+    assert len(w.steps) == 2 and not w.flagged and "\n" not in w.report()
+
+
 @pytest.mark.parametrize("action", [
     lambda d: d[d.group == "old"], lambda d: d.loc[d["group"] == "old"], lambda d: d.query("group == 'old'"),
     lambda d: d[(d.group == "old") & (d.x < 9)], lambda d: d.loc[(d["group"] == "old"), ["x", "group"]]])

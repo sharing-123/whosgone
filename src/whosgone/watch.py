@@ -46,6 +46,7 @@ class Step:
     comparisons: int = 0
     smd: dict = field(default_factory=dict)
     selected_on: tuple = ()
+    checked: tuple = ()            # watched columns a dropna() looked at
     unmeasured: tuple = ()
     culprit: dict | None = None
     counts: dict = field(default_factory=dict)    # column -> rows per group after the step
@@ -135,13 +136,13 @@ class Watch(Output):
             return column if isinstance(column, pd.Series) else None
         return track.side.get(name) if frame.index.is_(track.index) else None
 
-    def _derive(self, child, parent):
-        """A row-preserving method made `child` out of `parent`."""
+    def _derive(self, child, parent, aligned=False):
+        """A row-preserving method made `child` out of `parent`. `aligned` means in the same row order."""
         track = self._find(parent)
-        if track is None or child is parent or len(child) != len(parent) or self._find(child):
+        if track is None or child is parent or len(child) != len(parent) or self._find(child) and not aligned:
             return
         side = {}
-        if child.index.is_(parent.index):
+        if aligned or child.index.is_(parent.index):
             for g in self.groupings:
                 if g.name not in child.columns:
                     column = self._column(parent, track, g.name)
@@ -184,10 +185,14 @@ class Watch(Output):
         groups, comparisons = stats.compare(tables, self.threshold, skip=selected_on)
         file, line, source = site
         step = Step(len(self._log) + 1, track.step, operation, source, file, line, n, lost, len(result),
-                    groups, comparisons, smd, selected_on, tuple(unmeasured))
-        for g in self.groupings:        # after a merge that repeats rows this counts the repeats too
+                    groups, comparisons, smd, selected_on, tuple(sorted(names & set(checked), key=str)), tuple(unmeasured))
+        left = {g.name: total - gone for g, total, gone in tables}
+        for g in self.groupings:
             if g.name in result.columns and isinstance(result[g.name], pd.Series):
-                step.counts[g.name] = self._count(g, result[g.name])
+                if len(result) == int(base_kept.sum()) and g.name in left:
+                    step.counts[g.name] = left[g.name]
+                else:                   # a merge repeated some rows, and this counts the repeats too
+                    step.counts[g.name] = self._count(g, result[g.name])
         if step.flagged and culprit:
             step.culprit = culprit(self, step)
         self._log.append(step)
@@ -340,7 +345,12 @@ def _by_label(before, result):
     """Rows whose index label is still there. Exact when labels are unique."""
     if before.index.is_unique:
         kept = np.zeros(len(before), bool)
-        found = before.index.get_indexer(result.index)
+        index = before.index
+        if isinstance(index, pd.RangeIndex) and index.step == 1 and result.index.dtype == index.dtype:
+            found = result.index.to_numpy() - index.start       # the usual case, and it needs no lookup
+            found = np.where(found < len(before), found, -1)
+        else:
+            found = index.get_indexer(result.index)
         if (found < 0).any():
             raise LookupError("the result has row labels that were not in the input")
         kept[found] = True
@@ -643,7 +653,7 @@ def _wrap_widen(name):
                 try:
                     source = next((x for x in sources if isinstance(x, pd.DataFrame) and w._find(x)), None)
                     if source is not None and len(source) == len(result) and source.index.equals(result.index):
-                        w._derive(result, source)
+                        w._derive(result, source, aligned=True)
                 except Exception as error:
                     w._fail(name, error)
         return result
