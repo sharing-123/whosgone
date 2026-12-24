@@ -4,13 +4,11 @@
     jupyter nbconvert --to notebook --execute --inplace examples/whosgone.ipynb
 """
 import json
-import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = "https://raw.githubusercontent.com/sharing-123/whosgone/main/assets"
 SITE, REPO = "https://sharing-123.github.io/whosgone/", "https://github.com/sharing-123/whosgone"
-INSTALL = "whosgone" if "--pypi" in sys.argv else "git+" + REPO
 cells = []
 
 
@@ -41,11 +39,11 @@ pandas drops rows without comment. whosgone tells you who was in them. This note
 """)
 code(f'''
 #@title The live 3D site. Scroll inside the frame
-from IPython.display import HTML
-HTML('<iframe src="{SITE}" width="100%" height="640" style="border:1px solid #b98a5e;border-radius:14px;background:#12060c" allow="fullscreen"></iframe>')
+from IPython.display import IFrame
+IFrame("{SITE}", width="100%", height=640)
 ''', cellView="form")
 text("## 1. Install")
-code(f"%pip install -q {INSTALL}")
+code("%pip install -q whosgone")
 text("""
 ## 2. A cohort to practise on
 
@@ -130,7 +128,7 @@ text(f"""
 
 ## 6. The flow diagram for your paper
 
-`w.flow()` draws it here and `w.save()` writes an SVG file. Give each step the reason you would print. The number is the number of the step.
+`w.flow()` draws it here and `w.save()` writes an SVG file. Give each step the reason you would print. The number is the number of the step, counting only steps that removed rows.
 """)
 code('''
 reasons = {1: "No consent", 2: "No blood test"}
@@ -169,7 +167,7 @@ No single step below is large enough to report. Together they are.
 code('''
 frail = patients.drop(columns="blood_test")
 for column in ["weight", "height", "grip"]:
-    frail[column] = np.where(rng.random(n) < np.where(age >= 75, .10, .02), np.nan, 1.0)
+    frail[column] = np.where(rng.random(n) < np.where(age >= 75, .07, .01), np.nan, 1.0)
 
 with whosgone.watch(frail, by=groups):
     d = frail.dropna(subset=["weight"])
@@ -235,7 +233,7 @@ with whosgone.watch(adults, by={"age": [40, 60, 80], "sex": None, "school": None
     study = study.merge(body, on="SEQN")
     study = study.dropna()
 ''')
-code('w.flow(labels={1: "No blood pressure record", 2: "No body measures", 3: "Incomplete answers"}, title="Adults interviewed")')
+code('w.flow(labels={1: "Not examined", 2: "Incomplete answers"}, title="Adults interviewed")')
 text(f"""
 ## 14. What it cannot see
 
