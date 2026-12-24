@@ -9,9 +9,10 @@
   <a href="pyproject.toml"><img src="https://img.shields.io/badge/Python-3.11_to_3.14-b98a5e?style=flat-square&labelColor=1d0a13" alt="Python 3.11 to 3.14"></a>
   <a href="pyproject.toml"><img src="https://img.shields.io/badge/pandas-2.2_to_3-8d3f55?style=flat-square&labelColor=1d0a13" alt="pandas 2.2 to 3"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-b98a5e?style=flat-square&labelColor=1d0a13" alt="MIT license"></a>
+  <a href="https://colab.research.google.com/github/sharing-123/whosgone/blob/main/examples/whosgone.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"></a>
 </p>
 
-<p align="center"><a href="#try-it">Try it</a> · <a href="#on-real-people">On real people</a> · <a href="#how-far-to-trust-it">How far to trust it</a> · <a href="#what-it-follows">What it follows</a> · <a href="docs/novelty.md">Related tools</a></p>
+<p align="center"><a href="#try-it">Try it</a> · <a href="#using-it">Using it</a> · <a href="#on-real-people">On real people</a> · <a href="#how-far-to-trust-it">How far to trust it</a> · <a href="#what-it-follows">What it follows</a> · <a href="docs/novelty.md">Related tools</a></p>
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="assets/stats-light.svg">
@@ -26,10 +27,10 @@ A `dropna()` that removes 9% of the rows sounds harmless. In the synthetic cohor
 
 ## Try it
 
-It is not on PyPI yet, so install it from a checkout.
+It needs Python 3.11 or newer and pandas 2.2 or newer.
 
 ```bash
-pip install .
+pip install whosgone
 whosgone
 ```
 
@@ -55,7 +56,7 @@ whosgone: 1 of 2 steps changed who is in the data
     instead of 480 and no group stands out (tested). Drop the column from the check, impute it, or report the loss.
 ```
 
-The word "tested" is literal. The check was repeated on your data without that column before the sentence was printed. In a notebook, where a block cannot span cells, use `w = whosgone.watch(df).start()` and later `w.stop()`.
+The word "tested" is literal. The check was repeated on your data without that column before the sentence was printed.
 
 <img src="assets/stairs.webp" width="100%" alt="6,000 small crystal figures climb two flights of stairs and some are left on a ledge at each door">
 
@@ -63,15 +64,31 @@ Each figure is one of the 6,000 people. Champagne marks those of 75 or over, who
 
 <img src="assets/ages.webp" width="100%" alt="Three blocks of figures by age. A third of the oldest block turns pale and lifts away">
 
+## Using it
+
+The [notebook](https://colab.research.google.com/github/sharing-123/whosgone/blob/main/examples/whosgone.ipynb) walks through all of this with output, from a first cohort to a CSV of your own, and needs nothing installed.
+
+| You want to | Write |
+|---|---|
+| watch a block of code | `with whosgone.watch(df, by=["age", "sex"]) as w:` |
+| watch across notebook cells | `w = whosgone.watch(df).start()` and later `w.stop()` |
+| set your own cut points | `by={"age": [50, 75], "sex": None}` |
+| report only larger gaps | `threshold=0.20` |
+| hide more or fewer small counts | `min_cell=11` |
+| print nothing | `quiet=True` |
+| read the report again | `print(w.report())` |
+| compare kept with excluded at step 2 | `w.table(2)` |
+| draw or save the flow diagram | `w.flow()` or `w.save("flow.svg")` |
+| get plain data for a log | `w.to_dict()` |
+| stop a job when a group stands out | `assert not w.flagged` |
+| check that a result was followed | `w.path(result)` |
+
 Leave out `by` and it uses every column that splits into groups. Numbers are cut into fifths unless you give cut points, as in `by={"age": [50, 75], "sex": None}`. A filter written on a watched column, such as `df[df["age"] >= 18]`, is taken as intended and never flagged for that column.
 
 ## The figure for the paper
 
 ```python
 w.save("flow.svg", labels={1: "Not enrolled", 2: "No walking test"}, title="People assessed")
-w.table(2)      # kept against excluded, with standardised mean differences
-w.to_dict()     # the same findings as plain data, for a CI job
-w.flagged       # empty when no single step stands out
 ```
 
 <p align="center"><img src="assets/flow.svg" width="82%" alt="Flow diagram. 6,000 assessed, 427 not enrolled, 480 without a walking test, 5,093 remaining"></p>

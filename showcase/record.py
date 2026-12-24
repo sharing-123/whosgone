@@ -1,5 +1,7 @@
 """Records the moving pictures in the README from docs/, frame by frame.
 
+Every clip stays below 5 MB, because PyPI will not show larger images.
+
     pip install playwright pillow       # uses the Chrome that is installed
     python showcase/record.py           # everything
     python showcase/record.py look      # one contact sheet, to check the scenes
@@ -86,13 +88,13 @@ def record(name):
         elif name == "banner":
             film(open_page(browser, 1600, 600), name, "shot.banner(%s)", 9)
         elif name == "journey":
-            film(open_page(browser, 1280, 640), name, "shot.journey(%s)", 22, 58)
+            film(open_page(browser, 1280, 640), name, "shot.journey(%s)", 22, 40)
         elif name == "phone":
             film(open_page(browser, 390, 780), name, "shot.journey(%s)", 16, 62)
         else:
             page = open_page(browser, 1280, 640)
             seconds = next(c["seconds"] for c in page.evaluate("shot.chapters") if c["id"] == name)
-            film(page, name, f"shot.clip('{name}', %s)", seconds, 68)
+            film(page, name, f"shot.clip('{name}', %s)", seconds, 52 if name == "library" else 68)
         browser.close()
 
 
