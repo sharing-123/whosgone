@@ -43,6 +43,8 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           python-version: "3.13"
+      - name: The README must agree with the evidence
+        run: python3 showcase/check.py
       - run: uv build
       - run: uvx twine check --strict dist/*
       - name: Run the demo from the installed wheel

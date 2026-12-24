@@ -20,10 +20,6 @@ def _percent(x):
     return f"{x * 100:.0f}%"
 
 
-def _rows(n):
-    return "1 row" if n == 1 else f"{n:,} rows"
-
-
 class Output:
     """Mixed into Watch. Nothing here looks at the user's data again."""
 
@@ -123,10 +119,16 @@ class Output:
         else:
             lines.append(f"whosgone: {len(flagged)} of {len(steps)} step{'s' * (len(steps) > 1)} "
                          f"changed who is in the data")
+        by_line = {}
         for step in flagged:
+            by_line.setdefault((step.file, step.line, step.source), []).append(step)
+        for same in by_line.values():
+            # A line inside a loop speaks once, through the run that lost the most.
+            step = max(same, key=lambda s: s.n_lost / s.n_in)
+            again = f", the worst of {len(same)} times this line stood out" if len(same) > 1 else ""
             hidden = self._hidden(step.groups)
             lines += ["", f"  {step.where}  {step.source}",
-                      f"    {step.n_lost:,} of {step.n_in:,} rows lost ({_percent(step.n_lost / step.n_in)})"]
+                      f"    {step.n_lost:,} of {step.n_in:,} rows lost ({_percent(step.n_lost / step.n_in)}){again}"]
             said = self._worth_saying(step.flagged)
             lines += [f"    {self._sentence(g, hidden, step.comparisons)}" for g in said[:4]]
             if len(said) > 4:

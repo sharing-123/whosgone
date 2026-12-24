@@ -198,8 +198,8 @@
    }
   ],
   "report": "whosgone: 1 of 2 steps changed who is in the data\n\n  evidence.py:46  df.dropna()\n    480 of 5,573 rows lost (9%)\n    age 75 and over lost 34%, everyone else 5%, +29 points (95% interval +24 to +34, adjusted for 7 comparisons)\n    Fix: 'walk_test' is empty in 480 of the rows that went. Leaving 'walk_test' out of the check loses 0 rows instead of 480 and no group stands out (tested). Drop the column from the check, impute it, or report the loss.",
-  "fell_before": 0.1925,
-  "fell_after": 0.1834,
+  "fell_before": 0.192535,
+  "fell_after": 0.183389,
   "walk_mean_kept": 486.5
  },
  "novelty": {

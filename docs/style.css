@@ -1,0 +1,36 @@
+:root { --ink: #12060c; --champagne: #f0d9b5; --rose: #e39aab; --ivory: #f8f0ea; --muted: #c3aeb4; }
+* { box-sizing: border-box; }
+html { background: var(--ink); color: var(--ivory); font: 400 17px/1.5 "Hanken Grotesk", sans-serif; }
+body { margin: 0; overflow-x: clip; }
+#gl { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+header { position: fixed; left: 56px; top: 34px; z-index: 3; }
+body.right header { left: auto; right: 56px; }
+header a { font: 500 27px "Bodoni Moda", serif; color: var(--ivory); text-decoration: none; }
+em { font-style: italic; color: var(--champagne); }
+#panel { position: fixed; top: 0; bottom: 0; left: 0; width: 41vw; padding: 40px 0 0 56px; display: flex; flex-direction: column; justify-content: center; z-index: 2; pointer-events: none; }
+#panel a { color: var(--champagne); pointer-events: auto; }
+#panel.right { left: auto; right: 0; padding: 40px 56px 0 0; }
+h1, h2 { font: 400 clamp(30px, 3.75vw, 66px)/1.08 "Bodoni Moda", serif; letter-spacing: -0.012em; margin: 0 0 20px; text-wrap: balance; }
+#panel p { margin: 0 0 18px; color: #e6d8d9; max-width: 21.5em; font-size: clamp(16px, 1.72vw, 27px); line-height: 1.45; }
+code, pre { font-family: "IBM Plex Mono", monospace; }
+#panel code { font-size: 0.88em; color: var(--champagne); }
+.pair { display: flex; gap: 38px; margin-top: 6px; }
+.pair b { display: block; font: 400 clamp(34px, 4vw, 66px)/1.1 "Bodoni Moda", serif; font-variant-numeric: lining-nums tabular-nums; }
+.pair span { color: var(--muted); font-size: clamp(14px, 1.5vw, 23px); line-height: 1.3; display: block; max-width: 11em; }
+.rose { color: var(--rose); } .gold { color: var(--champagne); }
+pre { margin: 0; font-size: clamp(11px, 1.24vw, 20px); line-height: 1.55; white-space: pre-wrap; color: #eadcdd; }
+#tags { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
+#tags .t { position: absolute; left: 0; top: 0; font: 500 21px "Hanken Grotesk", sans-serif; white-space: nowrap; color: var(--ivory); text-shadow: 0 0 10px #12060c, 0 0 4px #12060c, 0 1px 2px #12060c; }
+#tags .big { font: 400 32px "Bodoni Moda", serif; }
+#tags .mono { font: 500 20px "IBM Plex Mono", monospace; }
+#tags .rose { color: var(--rose); } #tags .gold { color: var(--champagne); } #tags .dim { color: var(--muted); }
+body.banner header { display: none; }
+body.banner #panel { width: 100%; padding: 0 0 0 76px; background: linear-gradient(90deg, #12060cd9, #12060c00 52%); }
+body.banner h1 { font-size: 122px; margin: 0 0 12px; }
+body.banner #panel p { font-size: 27px; max-width: 17em; margin: 0; }
+@media (max-width: 820px) {
+  header, body.right header { left: 24px; right: auto; top: 22px; }
+  #panel, #panel.right { left: 0; right: 0; width: 100%; padding: 0 24px 34px; justify-content: flex-end; background: linear-gradient(#12060c00 48%, #12060cf0 66%); }
+  h2 { font-size: 30px; margin-bottom: 12px; } #panel p { margin-bottom: 12px; }
+  #tags .t, #tags .mono { font-size: 13px; } #tags .tight { font-size: 10px; } #tags .big { font-size: 20px; }
+}

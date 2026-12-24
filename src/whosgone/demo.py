@@ -26,9 +26,10 @@ def cohort(n=6000, seed=20):
 
 def main():
     people = cohort()
-    print(f"{len(people):,} people (synthetic). Before: {people['fell'].mean():.1%} had a fall.\n")
+    print(f"{len(people):,} people, all synthetic.\n")
     with whosgone.watch(people, by={"age": [50, 75], "sex": None, "site": None}) as w:
         df = people[people["enrolled"]]
         df = df.dropna()
-    print(f"\nAfter:  {df['fell'].mean():.1%} had a fall.")
+    before = people.loc[people["enrolled"], "fell"].mean()
+    print(f"\nOf those enrolled, {before:.1%} had a fall. Of those left after dropna(), {df['fell'].mean():.1%}.")
     return w

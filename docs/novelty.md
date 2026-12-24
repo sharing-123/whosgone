@@ -1,6 +1,6 @@
 # What already exists
 
-Checked on 24 December 2026. Three tools were installed and given the same synthetic cohort of 5,000 rows, in which 37% of people aged 75 or older have no lab value against 7% of the rest. The scripts are in [showcase/novelty](../showcase/novelty).
+Checked on 24 December 2026. Three tools were installed and given the same synthetic cohort of 5,000 rows, in which 36% of people aged 75 or older have no lab value against 6% of the rest. The scripts are in [showcase/novelty](../showcase/novelty).
 
 mlinspect 0.0.1.dev0 is the closest relative and deserves the credit for the idea. It finds dropped rows by itself and compares groups. It needs Python 3.10 with pandas 1.5.3, was last changed in February 2024, and runs a script by rewriting it. `pip install mlinspect` failed on Python 3.12. To run it we installed its other dependencies and replaced scikeras and pygraphviz with empty stand-ins, since neither is involved in these checks.
 

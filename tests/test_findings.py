@@ -98,6 +98,11 @@ def test_small_losses_that_add_up():
     assert "From start to finish" not in run(df, action).report()
 
 
+def test_a_loop_speaks_once():
+    w = run(make(), lambda d: [d.dropna() for _ in range(5)])
+    assert len(w.flagged) == 5 and w.report().count("d.dropna()") == 1 and "5 times" in w.report()
+
+
 def test_threshold():
     df = make(old=.2, young=.05)
     assert run(df, lambda d: d.dropna()).flagged

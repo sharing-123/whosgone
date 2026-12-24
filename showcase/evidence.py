@@ -46,7 +46,7 @@ def the_demo():
         df = df.dropna()
     w.save(ROOT / "assets" / "flow.svg", labels={1: "Not enrolled", 2: "No walking test"}, title="People assessed")
     return {"rows": len(people), "steps": steps(w), "report": w.report(),
-            "fell_before": round(start["fell"].mean(), 4), "fell_after": round(df["fell"].mean(), 4),
+            "fell_before": round(start["fell"].mean(), 6), "fell_after": round(df["fell"].mean(), 6),
             "walk_mean_kept": round(df["walk_test"].mean(), 1)}
 
 
